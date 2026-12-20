@@ -18,6 +18,11 @@ body{word-break:auto-phrase;margin:0;background:var(--bg);color:var(--ink);font:
 h1,h2{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.3;margin:0}
 .wrap{max-width:640px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.thumb{display:block;position:relative;width:100%;padding:0;border:0;background:#fff;cursor:pointer}
+.thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(222,116,38,.55);border:2px solid rgba(255,255,255,.8);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.play:after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
 </style>
 </head>
 <body>
@@ -64,7 +69,10 @@ h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--or);co
 <section id="video"><div class="wrap">
   <h2><span class="n">1</span>まずは解説動画を見てください</h2>
   <p class="lead">約10分。ドリルのねらいと進め方をお話しします。</p>
-  <div class="video"><video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+  <div class="video" id="vbox"><button class="thumb" type="button" aria-label="動画を再生する" onclick="playVideo()"><img src="poster.jpg" alt="「読める」漢字ドリル 使い方ガイド"><span class="play"></span></button></div>
+  <script>
+  function playVideo(){var b=document.getElementById('vbox');b.innerHTML='<video src="video.mp4" controls autoplay playsinline></video>';}
+  </script>
   <div class="vbtns"><a class="btn dlw" href="https://drive.google.com/drive/folders/1mrhbsOn5uSJq_g2EZhthB531fU6iWrTG" target="_blank" rel="noopener" data-link="drill">「読める漢字ドリル」をダウンロード</a><a class="btn req" href="https://forms.gle/Xsoh6wySWXtw5KqJA" target="_blank" rel="noopener" data-link="form">ゆうか先生 連絡フォーム</a></div>
 </div></section>
 
